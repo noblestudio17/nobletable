@@ -235,3 +235,21 @@ const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
   .toISOString()
   .split("T")[0];
 dateInput.min = localToday;
+
+const sections = document.querySelectorAll("main section[id]");
+const desktopLinks = document.querySelectorAll(".desktop-nav a");
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    const visible = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+    desktopLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`);
+    });
+  }, { rootMargin: "-20% 0px -55%", threshold: [0.1, 0.3, 0.6] });
+  sections.forEach((section) => sectionObserver.observe(section));
+}
+
+renderMenu("popular");
+updateCart();
